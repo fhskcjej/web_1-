@@ -1,0 +1,33 @@
+<!-- Подключение базовый шаблон -->
+{% extends "base.html" %}
+
+<!-- Подключение папки static -->
+{% load static %}
+
+<!-- Вставка ДАННЫХ в точку входа "title" -->
+{% block title %}
+Контакты
+{% endblock title %}
+
+<!-- Вставка ДАННЫХ в точку входа "content" -->
+{% block content %}
+
+<!-- Вставка КАРТИНКИ -->
+<img class="mb-4" width="50%" src="/static/contact.jpg">  <!-- Маршрут ЯВНЫЙ ОТНОСИТЕЛЬНЫЙ -->
+<img hidden class="mb-4" width="50%" src="{% static 'contact.jpg' %}">  <!-- Маршрут JINJA2 (Лучше) -->
+
+<!-- Вставка ТЕКСТА -->
+<p>Вся информация о редакции: контакты журналистов и редакторов отделов, способы быстрой связи, манифест, спецпроекты.</p>
+<p class="text-danger"><u>Главные редакторы:</u></p>
+<ul>
+{% for name in names %}
+    <li>{{ name }}</li>
+    {% empty %} Списка нет или он пуст!
+{% endfor %}
+</ul>
+
+<p><b>Телефон:</b> {{ number }}</p>
+<p><b>E-mail:</b> info@mysite.com</p>
+<p><b>Время:</b> {{ time }}</p>
+
+{% endblock content %}
